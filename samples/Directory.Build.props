@@ -10,6 +10,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RxSmUseNuGet>false</RxSmUseNuGet>
-    <RxNetStateMachineVersion>1.0.0</RxNetStateMachineVersion>
+    <RxNetStateMachineVersion>2.10.1</RxNetStateMachineVersion>
   </PropertyGroup>
 </Project>
