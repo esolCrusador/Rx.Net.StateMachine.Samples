@@ -16,7 +16,9 @@ dotnet run --project samples/02-FintechOrderSaga/FintechOrderSaga -- --restart-d
 ```
 
 Connection string: env `ConnectionStrings__Orders`, else the compose default
-(`Host=127.0.0.1;Port=15432;Database=rxsm_samples;Username=postgres;Password=postgres`).
+(`Host=127.0.0.1;Port=15432;Database=rxsm_orders;Username=postgres;Password=postgres`).
+Each database-backed sample uses its own database (`rxsm_orders`, `rxsm_registration`, …)
+because the demos call `EnsureCreated()` — which is a no-op once *any* tables exist.
 
 In `--restart-demo` the DI container is disposed mid-order and rebuilt against the same
 database; the saga finishes from persisted state. One honest simplification: the demo's

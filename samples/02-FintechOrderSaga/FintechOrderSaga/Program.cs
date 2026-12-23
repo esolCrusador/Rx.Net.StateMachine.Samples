@@ -13,7 +13,7 @@ using Microsoft.Extensions.Logging;
 var mode = args.FirstOrDefault(a => a.StartsWith("--", StringComparison.Ordinal)) ?? "--success";
 var connectionString =
     Environment.GetEnvironmentVariable("ConnectionStrings__Orders")
-    ?? "Host=127.0.0.1;Port=15432;Database=rxsm_samples;Username=postgres;Password=postgres";
+    ?? "Host=127.0.0.1;Port=15432;Database=rxsm_orders;Username=postgres;Password=postgres";
 
 async Task<ServiceProvider> BuildProviderAsync()
 {

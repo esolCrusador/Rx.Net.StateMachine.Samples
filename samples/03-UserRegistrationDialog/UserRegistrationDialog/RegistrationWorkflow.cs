@@ -34,11 +34,17 @@ public sealed class RegistrationWorkflow(
 
     public override IFlow<string?> Execute(IFlow<RegistrationParameters> flow)
     {
+        // NOTE on replay: when a persisted session resumes, the flow re-executes
+        // operators between persisted steps. Side-effecting steps therefore guard
+        // on their checkpoint step ("send once" = the Persist right after it).
         return flow
             .Persist("Initialized")
             .SelectAsync(async (parameters, scope) =>
             {
-                await chat.SendAsync(parameters.ChatId, "Hello! Please enter your name:");
+                if (!scope.TryGetStep<RegistrationParameters>("AskedForName", out _))
+                {
+                    await chat.SendAsync(parameters.ChatId, "Hello! Please enter your name:");
+                }
                 return parameters;
             })
             .Persist("AskedForName")
@@ -51,8 +57,11 @@ public sealed class RegistrationWorkflow(
                 var parameters = scope.TryGetStep<RegistrationParameters>("Initialized", out var stored)
                     ? stored
                     : throw new InvalidOperationException("Initialized step was not persisted.");
-                await chat.SendButtonsAsync(message.ChatId, $"Your name is \"{message.Text}\". Confirm?",
-                    new[] { ("confirm", "Yes, that's me"), ("restart", "Oops, wrong name") });
+                if (!scope.TryGetStep<RegistrationState>("NameGiven", out _))
+                {
+                    await chat.SendButtonsAsync(message.ChatId, $"Your name is \"{message.Text}\". Confirm?",
+                        new[] { ("confirm", "Yes, that's me"), ("restart", "Oops, wrong name") });
+                }
                 return new RegistrationState
                 {
                     ChatId = message.ChatId,
@@ -78,10 +87,13 @@ public sealed class RegistrationWorkflow(
                             return (string?)$"registered:{state.Name}";
                         })),
                 flow => flow
-                    .SelectAsync(async state =>
+                    .SelectAsync(async (state, scope) =>
                     {
-                        // Persist("TimeoutScheduled") below makes sure a resume does not re-schedule.
-                        await scheduler.ScheduleAsync(new RegistrationTimeout { ChatId = state.ChatId }, state.Timeout);
+                        // Guarded by the Persist below so a replay does not schedule twice.
+                        if (!scope.TryGetStep<RegistrationState>("TimeoutScheduled", out _))
+                        {
+                            await scheduler.ScheduleAsync(new RegistrationTimeout { ChatId = state.ChatId }, state.Timeout);
+                        }
                         return state;
                     })
                     .Persist("TimeoutScheduled")

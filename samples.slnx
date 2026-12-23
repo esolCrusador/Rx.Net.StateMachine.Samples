@@ -3,4 +3,6 @@
   <Project Path="samples/01-HelloWorkflow/HelloWorkflow.Tests/HelloWorkflow.Tests.csproj" />
   <Project Path="samples/02-FintechOrderSaga/FintechOrderSaga/FintechOrderSaga.csproj" />
   <Project Path="samples/02-FintechOrderSaga/FintechOrderSaga.Tests/FintechOrderSaga.Tests.csproj" />
+  <Project Path="samples/03-UserRegistrationDialog/UserRegistrationDialog/UserRegistrationDialog.csproj" />
+  <Project Path="samples/03-UserRegistrationDialog/UserRegistrationDialog.Tests/UserRegistrationDialog.Tests.csproj" />
 </Solution>

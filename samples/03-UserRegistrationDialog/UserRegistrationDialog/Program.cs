@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 var mode = args.FirstOrDefault() ?? "--success";
 var connectionString =
     Environment.GetEnvironmentVariable("ConnectionStrings__Registration")
-    ?? "Host=127.0.0.1;Port=15432;Database=rxsm_samples;Username=postgres;Password=postgres";
+    ?? "Host=127.0.0.1;Port=15432;Database=rxsm_registration;Username=postgres;Password=postgres";
 
 var services = new ServiceCollection();
 services.AddLogging(logging => logging.AddConsole().SetMinimumLevel(LogLevel.Warning));
@@ -30,14 +30,19 @@ var timeout = mode == "--timeout" ? TimeSpan.FromSeconds(5) : TimeSpan.FromSecon
 var sessionId = await RegistrationRunner.StartAsync(provider, chatId, timeout);
 Console.WriteLine($"Registration session {sessionId} started.");
 
+await RegistrationRunner.SendMessageAsync(provider, chatId, "Alice");
+await Task.Delay(300);
+
 if (mode != "--timeout")
 {
-    await RegistrationRunner.SendMessageAsync(provider, chatId, "Alice");
-    await Task.Delay(300);
     await RegistrationRunner.PressButtonAsync(provider, chatId, "restart");
     Console.WriteLine("(pressed 'restart' — ignored by the matches predicate)");
     await Task.Delay(300);
     await RegistrationRunner.PressButtonAsync(provider, chatId, "confirm");
+}
+else
+{
+    Console.WriteLine("(never confirms — waiting for the registration timeout...)");
 }
 
 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
