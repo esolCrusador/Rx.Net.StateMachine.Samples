@@ -5,4 +5,6 @@
   <Project Path="samples/02-FintechOrderSaga/FintechOrderSaga.Tests/FintechOrderSaga.Tests.csproj" />
   <Project Path="samples/03-UserRegistrationDialog/UserRegistrationDialog/UserRegistrationDialog.csproj" />
   <Project Path="samples/03-UserRegistrationDialog/UserRegistrationDialog.Tests/UserRegistrationDialog.Tests.csproj" />
+  <Project Path="samples/04-ParallelAndLoops/ParallelAndLoops/ParallelAndLoops.csproj" />
+  <Project Path="samples/04-ParallelAndLoops/ParallelAndLoops.Tests/ParallelAndLoops.Tests.csproj" />
 </Solution>
