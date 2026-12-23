@@ -9,4 +9,6 @@
   <Project Path="samples/04-ParallelAndLoops/ParallelAndLoops.Tests/ParallelAndLoops.Tests.csproj" />
   <Project Path="samples/05-TelegramBot/TelegramBot/TelegramBot.csproj" />
   <Project Path="samples/05-TelegramBot/TelegramBot.Tests/TelegramBot.Tests.csproj" />
+  <Project Path="samples/06-PersistedApi/PersistedApi/PersistedApi.csproj" />
+  <Project Path="samples/06-PersistedApi/PersistedApi.Tests/PersistedApi.Tests.csproj" />
 </Solution>
