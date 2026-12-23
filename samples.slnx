@@ -17,4 +17,6 @@
   <Project Path="samples/08-TestingWorkflows/TestingWorkflows.Tests/TestingWorkflows.Tests.csproj" />
   <Project Path="samples/09-RabbitMqIntegration/RabbitMqIntegration/RabbitMqIntegration.csproj" />
   <Project Path="samples/09-RabbitMqIntegration/RabbitMqIntegration.Tests/RabbitMqIntegration.Tests.csproj" />
+  <Project Path="samples/11-QuartzScheduling/QuartzScheduling/QuartzScheduling.csproj" />
+  <Project Path="samples/11-QuartzScheduling/QuartzScheduling.Tests/QuartzScheduling.Tests.csproj" />
 </Solution>
