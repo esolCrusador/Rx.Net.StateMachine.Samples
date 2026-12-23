@@ -13,4 +13,6 @@
   <Project Path="samples/06-PersistedApi/PersistedApi.Tests/PersistedApi.Tests.csproj" />
   <Project Path="samples/07-FoblexFlowEditor/FoblexFlowEditor/FoblexFlowEditor.csproj" />
   <Project Path="samples/07-FoblexFlowEditor/FoblexFlowEditor.Tests/FoblexFlowEditor.Tests.csproj" />
+  <Project Path="samples/08-TestingWorkflows/TestingWorkflows/TestingWorkflows.csproj" />
+  <Project Path="samples/08-TestingWorkflows/TestingWorkflows.Tests/TestingWorkflows.Tests.csproj" />
 </Solution>
