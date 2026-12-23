@@ -11,4 +11,6 @@
   <Project Path="samples/05-TelegramBot/TelegramBot.Tests/TelegramBot.Tests.csproj" />
   <Project Path="samples/06-PersistedApi/PersistedApi/PersistedApi.csproj" />
   <Project Path="samples/06-PersistedApi/PersistedApi.Tests/PersistedApi.Tests.csproj" />
+  <Project Path="samples/07-FoblexFlowEditor/FoblexFlowEditor/FoblexFlowEditor.csproj" />
+  <Project Path="samples/07-FoblexFlowEditor/FoblexFlowEditor.Tests/FoblexFlowEditor.Tests.csproj" />
 </Solution>

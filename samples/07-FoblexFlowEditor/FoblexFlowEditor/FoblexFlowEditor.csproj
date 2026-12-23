@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- No Rx.Net.StateMachine reference: this sample's backend is a deliberately
+         simplified BuildChain-style graph walker (see README). Executing graphs
+         as persisted lib workflows is what samples 02/04/06 teach. -->
+  </PropertyGroup>
+
+</Project>

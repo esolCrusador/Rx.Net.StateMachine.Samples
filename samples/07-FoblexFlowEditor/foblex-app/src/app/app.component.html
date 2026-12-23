@@ -1,0 +1,96 @@
+<div class="editor-layout">
+  <aside class="panel">
+    <h1>Foblex Flow Editor — sample</h1>
+    <p>
+      Canvas rendered with <strong>Foblex Flow</strong> (<code>&#64;foblex/flow</code>),
+      nodes/connections come from the backend graph API.
+      The backend interpreter executes the same graph (simplified BuildChain).
+    </p>
+
+    <label class="input-label">
+      Input
+      <input [value]="inputValue" (input)="onInput($event)" placeholder="paid | failed | other" />
+    </label>
+    <button type="button" (click)="run()">Run graph</button>
+
+    @if (loadError()) {
+      <p class="error">{{ loadError() }}</p>
+    }
+
+    @if (runStatus()) {
+      <h2>Run: {{ runStatus() }}</h2>
+      <h3>Trace</h3>
+      <ol class="trace">
+        @for (record of traceRows(); track $index) {
+          <li>{{ record.nodeId }} <span class="trace-type">({{ record.type }})</span> {{ record.output }}</li>
+        }
+      </ol>
+      <h3>Outputs</h3>
+      <ul class="outputs">
+        @for (output of outputRows(); track $index) {
+          <li>{{ output }}</li>
+        }
+      </ul>
+    }
+  </aside>
+
+  <div class="canvas-host">
+    <f-flow fDraggable>
+      <f-background>
+        <f-rect-pattern></f-rect-pattern>
+      </f-background>
+      <f-line-alignment></f-line-alignment>
+      <f-selection-area></f-selection-area>
+      <f-canvas fZoom [position]="canvasPosition">
+        @for (node of nodes(); track node.id) {
+          <div fNode fDragHandle class="flow-node"
+               [class.entry]="node.type === 'entry'"
+               [class.end]="node.type === 'end'"
+               [fNodeId]="node.id"
+               [fNodePosition]="node.position"
+               fNodeInput
+               [fInputConnectableSide]="connectableSideTop"
+               [fInputId]="node.id">
+            <div class="node-title">{{ node.name }}</div>
+            <div class="node-type">{{ node.type }}</div>
+            @if (node.subtitle) {
+              <div class="node-subtitle">{{ node.subtitle }}</div>
+            }
+            <footer>
+              @for (exit of node.exits; track exit.exitId) {
+                <div fNodeOutput
+                     [fOutputConnectableSide]="connectableSideBottom"
+                     [fOutputId]="exit.exitId"
+                     [isSelfConnectable]="false"
+                     class="node-output">
+                  <span>{{ exit.name ?? 'next' }}</span>
+                </div>
+              }
+            </footer>
+          </div>
+        }
+
+        @for (connection of connections(); track connection.id) {
+          <f-connection [fBehavior]="connectionBehavior"
+                        [fConnectionId]="connection.id"
+                        [fType]="connectionType"
+                        [fOutputId]="connection.from"
+                        [fInputId]="connection.to">
+            <svg viewBox="0 0 700 700" fMarker [type]="markerEnd" [height]="5" [width]="5" [refX]="4" [refY]="2.5">
+              <path d="M0,0L700,350L0,700L150,350z" />
+            </svg>
+            @if (connection.label) {
+              <div fConnectionCenter>{{ connection.label }}</div>
+            }
+          </f-connection>
+        }
+
+        <f-connection-for-create [fType]="connectionType">
+          <svg viewBox="0 0 700 700" fMarker [type]="markerEnd" [height]="5" [width]="5" [refX]="4" [refY]="2.5">
+            <path d="M0,0L700,350L0,700L150,350z" />
+          </svg>
+        </f-connection-for-create>
+      </f-canvas>
+    </f-flow>
+  </div>
+</div>
