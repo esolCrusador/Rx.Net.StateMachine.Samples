@@ -7,4 +7,6 @@
   <Project Path="samples/03-UserRegistrationDialog/UserRegistrationDialog.Tests/UserRegistrationDialog.Tests.csproj" />
   <Project Path="samples/04-ParallelAndLoops/ParallelAndLoops/ParallelAndLoops.csproj" />
   <Project Path="samples/04-ParallelAndLoops/ParallelAndLoops.Tests/ParallelAndLoops.Tests.csproj" />
+  <Project Path="samples/05-TelegramBot/TelegramBot/TelegramBot.csproj" />
+  <Project Path="samples/05-TelegramBot/TelegramBot.Tests/TelegramBot.Tests.csproj" />
 </Solution>
