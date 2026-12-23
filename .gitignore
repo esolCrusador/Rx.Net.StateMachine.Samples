@@ -1,0 +1,8 @@
+bin/
+obj/
+.env
+*.user
+appsettings.*.local.json
+node_modules/
+dist/
+.angular/

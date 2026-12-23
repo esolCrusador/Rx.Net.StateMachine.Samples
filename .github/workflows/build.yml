@@ -1,0 +1,22 @@
+name: Build samples
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build samples solution
+        run: dotnet build samples.slnx -c Release
+      - name: Fast tests (EF InMemory, logic only)
+        run: dotnet test samples.slnx -c Release --filter "Category=Fast" --no-build
+      - name: Slow tests (Testcontainers)
+        run: dotnet test samples.slnx -c Release --filter "Category=Slow" --no-build

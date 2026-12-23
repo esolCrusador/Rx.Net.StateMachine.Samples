@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    Reference switch (see README "NuGet flip"):
+    false = ProjectReference into the git submodule at ../externals/Rx.Net.StateMachine (phase A)
+    true  = PackageReference from nuget.org (phase C, after v1.0.0 is published)
+    This file lives under samples/ on purpose: projects inside externals/ must NOT inherit it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RxSmUseNuGet>false</RxSmUseNuGet>
+    <RxNetStateMachineVersion>1.0.0</RxNetStateMachineVersion>
+  </PropertyGroup>
+</Project>
