@@ -13,25 +13,17 @@ data-driven (graph-interpreted) workflows.
 - Docker (for PostgreSQL/RabbitMQ samples and Slow tests)
 - Node 20+ (only for sample 07, the Angular/Foblex editor)
 
-## Clone (phase A — submodule)
+## Clone
 
-The library currently lives in this repo as a git submodule, so clone recursively:
+Samples reference the library as NuGet packages
+([`Rx.Net.StateMachine`](https://www.nuget.org/packages/Rx.Net.StateMachine)
+2.10.1+, see `RxNetStateMachineVersion` in `samples/Directory.Build.props`),
+so a plain clone is enough — no submodules:
 
 ```bash
-git clone --recursive https://github.com/esolCrusador/Rx.Net.StateMachine.Samples.git
-# or, if already cloned without submodules:
-git submodule update --init --recursive
+git clone https://github.com/esolCrusador/Rx.Net.StateMachine.Samples.git
 docker compose up -d   # PostgreSQL + RabbitMQ for the samples that need them
 ```
-
-### NuGet flip (planned)
-
-Samples reference the library via a switch in `samples/Directory.Build.props`
-(`RxSmUseNuGet`). While `false`, samples use `ProjectReference` into
-`externals/Rx.Net.StateMachine` — handy for stepping into library code.
-Once the library is published to nuget.org (v1.0.0), the switch flips to `true`,
-the submodule is removed, and clones no longer need `--recursive`.
-Until then, the submodule is the source of truth — do not vendor copies of library code.
 
 ## Samples
 
@@ -63,6 +55,7 @@ Sample 08 teaches the pattern; the others copy it.
 
 ## Maintainer notes
 
-- Sync the library submodule: push library changes first, then
-  `git submodule update --remote externals/Rx.Net.StateMachine` and commit the pointer.
-- CI (`.github/workflows/build.yml`) checks out submodules recursively and builds/tests samples.
+- To bump the library version: publish the new version from the
+  [lib repo](https://github.com/esolCrusador/Rx.Net.StateMachine), then update
+  `RxNetStateMachineVersion` in `samples/Directory.Build.props`.
+- CI (`.github/workflows/build.yml`) builds the samples solution and runs Fast + Slow tests.

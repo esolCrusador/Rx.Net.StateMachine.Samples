@@ -10,13 +10,7 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
     <PackageReference Include="RabbitMQ.Client" Version="7.3.1" />
   </ItemGroup>
-
-  <ItemGroup Condition="'$(RxSmUseNuGet)' != 'true'">
-    <ProjectReference Include="..\..\..\externals\Rx.Net.StateMachine\src\Rx.Net.StateMachine\Rx.Net.StateMachine.csproj" />
-    <ProjectReference Include="..\..\..\externals\Rx.Net.StateMachine\src\Rx.Net.StateMachine.Persistance\Rx.Net.StateMachine.Persistance.csproj" />
-    <ProjectReference Include="..\..\..\externals\Rx.Net.StateMachine\src\Rx.Net.StateMachine.EntityFramework\Rx.Net.StateMachine.EntityFramework.csproj" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(RxSmUseNuGet)' == 'true'">
+  <ItemGroup>
     <PackageReference Include="Rx.Net.StateMachine" Version="$(RxNetStateMachineVersion)" />
     <PackageReference Include="Rx.Net.StateMachine.Persistance" Version="$(RxNetStateMachineVersion)" />
     <PackageReference Include="Rx.Net.StateMachine.EntityFramework" Version="$(RxNetStateMachineVersion)" />
