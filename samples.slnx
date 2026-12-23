@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="samples/01-HelloWorkflow/HelloWorkflow/HelloWorkflow.csproj" />
   <Project Path="samples/01-HelloWorkflow/HelloWorkflow.Tests/HelloWorkflow.Tests.csproj" />
+  <Project Path="samples/02-FintechOrderSaga/FintechOrderSaga/FintechOrderSaga.csproj" />
+  <Project Path="samples/02-FintechOrderSaga/FintechOrderSaga.Tests/FintechOrderSaga.Tests.csproj" />
 </Solution>
