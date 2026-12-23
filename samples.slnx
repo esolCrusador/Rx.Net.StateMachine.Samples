@@ -15,4 +15,6 @@
   <Project Path="samples/07-FoblexFlowEditor/FoblexFlowEditor.Tests/FoblexFlowEditor.Tests.csproj" />
   <Project Path="samples/08-TestingWorkflows/TestingWorkflows/TestingWorkflows.csproj" />
   <Project Path="samples/08-TestingWorkflows/TestingWorkflows.Tests/TestingWorkflows.Tests.csproj" />
+  <Project Path="samples/09-RabbitMqIntegration/RabbitMqIntegration/RabbitMqIntegration.csproj" />
+  <Project Path="samples/09-RabbitMqIntegration/RabbitMqIntegration.Tests/RabbitMqIntegration.Tests.csproj" />
 </Solution>

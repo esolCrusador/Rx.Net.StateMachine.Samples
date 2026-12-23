@@ -22,8 +22,9 @@ services:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      # 25672/35672 (not 5672/15672) so the samples also work next to a local RabbitMQ dev stack.
+      - "25672:5672"
+      - "35672:15672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 5s
