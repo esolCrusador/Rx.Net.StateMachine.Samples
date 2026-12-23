@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="samples/01-HelloWorkflow/HelloWorkflow/HelloWorkflow.csproj" />
+  <Project Path="samples/01-HelloWorkflow/HelloWorkflow.Tests/HelloWorkflow.Tests.csproj" />
+</Solution>

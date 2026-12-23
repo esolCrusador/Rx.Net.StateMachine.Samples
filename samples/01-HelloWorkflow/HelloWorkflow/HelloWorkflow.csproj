@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <!-- Phase A (submodule): references the library source in externals/.
+       Phase C flip: RxSmUseNuGet=true in ..\Directory.Build.props switches to nuget.org. -->
+  <ItemGroup Condition="'$(RxSmUseNuGet)' != 'true'">
+    <ProjectReference Include="..\..\..\externals\Rx.Net.StateMachine\src\Rx.Net.StateMachine\Rx.Net.StateMachine.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RxSmUseNuGet)' == 'true'">
+    <PackageReference Include="Rx.Net.StateMachine" Version="$(RxNetStateMachineVersion)" />
+  </ItemGroup>
+
+</Project>
