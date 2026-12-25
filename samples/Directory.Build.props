@@ -8,6 +8,6 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RxNetStateMachineVersion>2.10.2</RxNetStateMachineVersion>
+    <RxNetStateMachineVersion>2.11.0</RxNetStateMachineVersion>
   </PropertyGroup>
 </Project>
